@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenBuild Stripe arm</title>
+<style>
+:root{--bg:#f0f4f4;--card:#fff;--ink:#122a30;--mute:#4b636a;--line:#cfdcde;--main:#1f525d;--mark:#d9611a;--red:#cc2f28;--ok:#1d7a5c}
+@media(prefers-color-scheme:dark){:root{--bg:#0d2127;--card:#15323a;--ink:#e6f0f1;--mute:#9db5ba;--line:#2b4a53;--main:#8cc3cd;--mark:#f08a43;--red:#d8443d;--ok:#5fc5a0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}h1{font-size:18px;margin:0 6px 0 0}h2{font-size:16px;margin:0 0 10px}
+#top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#msg{flex:1 1 240px;min-height:1.4em}
+button{font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button.main{border-color:var(--main);background:var(--main);color:var(--card);font-weight:600}button.stop{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:default}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+label{display:flex;justify-content:space-between;gap:12px;margin:12px 0 2px}label span{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--mark)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:4px 6px;border-bottom:1px solid var(--line);font-weight:400;text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--mute)}
+td button{padding:4px 10px;min-height:38px}.err{color:var(--red)}.good{color:var(--ok)}small,p{color:var(--mute)}p{margin:8px 0}summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<section id="top"><h1>OpenBuild Stripe</h1><button class="stop" id="stop">Stop</button><div id="msg" role="status">Connecting</div>
+<button class="main" id="home">Home</button><button id="park">Park</button><button id="off">Motors off</button><button id="reset">Reset</button></section>
+<section><h2>Position of the claw</h2><div id="sl"></div></section>
+<section><h2>Claw</h2><label for="r_claw">Opening<span id="v_claw"></span></label><input type="range" id="r_claw" min="0" max="90" step="1">
+<div class="row"><button id="open">Open</button><button id="shut">Close</button></div>
+<label for="sp">Speed<span id="v_sp">50 %</span></label><input type="range" id="sp" min="10" max="100" step="5" value="50">
+<div class="row"><button class="stop" id="em">Emergency stop: motors off at once</button></div></section>
+<section><h2>Motors</h2><table><thead><tr><th>Motor</th><th>Position</th></tr></thead><tbody id="mot"></tbody></table><p id="more"></p></section>
+<section style="grid-column:1/-1"><details><summary>Set up without homing</summary>
+<p>For the first start, or if homing does not feel a stop. Move each axis in small steps, only with free space around the arm. When it stands at the stop named here, press Zero. With all four set, the arm goes to its starting position.</p>
+<table id="jog"><tbody></tbody></table></details></section>
+</main><script>
+const $=s=>document.querySelector(s),N={height:['Height over the table','mm',5],reach:['Reach from the axis','mm',5],tilt:['Tilt, + is up','°',1],turn:['Turn, + is left','°',1]};
+const J={lift_front:['Front lift','lower stop','mm'],lift_rear:['Rear lift','lower stop','mm'],slide:['Slide','inner stop','mm'],turn:['Turn','right stop','°']};
+let built=0,note=0,s={};
+const msg=(t,c='')=>{const m=$('#msg');m.textContent=t;m.className=c};
+async function send(o){try{const r=await fetch('/cmd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});const j=await r.json();if(j.error){msg(j.error,'err');note=Date.now()+4000}return!j.error}catch(e){msg('No connection to the arm','err')}}
+const go=o=>send({cmd:'goto',speed:$('#sp').value/100,...o});
+function build(){const lim=s.limits;for(const k in N){const [t,u,st]=N[k],d=document.createElement('div');d.innerHTML=`<label for="r_${k}">${t}<span id="v_${k}"></span></label><input type="range" id="r_${k}" step="${st}" min="${lim[k][0]}" max="${lim[k][1]}">`;$('#sl').append(d);const r=$('#r_'+k);r.oninput=()=>{r.dataset.on=1;$('#v_'+k).textContent=r.value+' '+u};r.onchange=async()=>{const o={[k]:+r.value};if(k=='tilt'){o.height=s.target.height;o.reach=s.target.reach}await go(o);delete r.dataset.on}}
+for(const k in J){const [t,stop,u]=J[k],tr=document.createElement('tr');tr.innerHTML=`<td>${t}</td><td>${[-10,-1,1,10].map(v=>`<button data-by="${v}">${v>0?'+':'−'}${Math.abs(v)} ${u}</button>`).join(' ')}</td><td><button data-zero>Zero: ${stop}</button></td>`;$('#jog tbody').append(tr);tr.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>send({cmd:'jog',motor:k,by:+b.dataset.by}));tr.querySelector('[data-zero]').onclick=()=>confirm(`Does the ${t.toLowerCase()} stand at its ${stop} now?`)&&send({cmd:'zero',motor:k})}built=1}
+const f=(v,u)=>v.toFixed(u=='°'?1:0).replace(/^-0(\.0)?$/,'0')+' '+u;
+async function poll(){try{s=await(await fetch('/state')).json();if(!built)build();const on=s.state=='ready';
+for(const k in N){const r=$('#r_'+k);r.disabled=!on;if(!r.dataset.on){r.value=s.target[k];$('#v_'+k).textContent=on?f(s[k],N[k][1]):''}}
+const c=$('#r_claw');if(document.activeElement!==c)c.value=s.claw;$('#v_claw').textContent=f(s.claw,'mm');
+if(Date.now()>note)msg(on?(s.moving?'Moving':s.message=='Ready'?(s.resting?'Ready. The brakes hold the lifts, their motors rest':'Ready'):s.message):s.message,on?'good':s.state=='fault'?'err':'');
+$('#home').disabled=!['off','ready'].includes(s.state);$('#park').disabled=!on;$('#off').disabled=!on;$('#reset').disabled=!['fault','offline'].includes(s.state);
+$('#mot').innerHTML=Object.keys(J).map(n=>`<tr><td>${J[n][0]}</td><td>${on?f(s.motors[n],J[n][2]):'not known'}</td></tr>`).join('');
+$('#more').textContent=(s.temperature?`Motor board ${s.temperature.toFixed(0)} °C. `:'')+(s.limits.simulated?'Simulated arm, nothing is connected.':'');
+document.querySelectorAll('#jog button').forEach(b=>b.disabled=s.state!='off')}catch(e){msg('No connection to the arm','err')}setTimeout(poll,250)}
+$('#stop').onclick=()=>send({cmd:'stop'});$('#em').onclick=()=>send({cmd:'emergency'});
+$('#home').onclick=()=>confirm('Before homing:\n\n- The claw is empty\n- The arm is about level\n- 40 cm around the columns are free, also of hands\n\nThe arm goes down, pulls in and turns to the right.')&&send({cmd:'home'});
+$('#park').onclick=()=>send({cmd:'park'});$('#off').onclick=()=>send({cmd:'off'});$('#reset').onclick=()=>send({cmd:'reset'});
+$('#open').onclick=()=>send({cmd:'claw',width:90});$('#shut').onclick=()=>send({cmd:'claw',width:0});$('#r_claw').onchange=e=>send({cmd:'claw',width:+e.target.value});
+$('#sp').oninput=e=>$('#v_sp').textContent=e.target.value+' %';poll();
+</script></body></html>

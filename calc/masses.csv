@@ -1,0 +1,200 @@
+name,no,part,group,mass_g,x_mm,y_mm,z_mm
+base_wheel,0,Fixed wheel,base,2853.0,0.0,0.0,25.0
+legs,0,Base leg,base,137.1,91.8,91.8,10.0
+legs,1,Base leg,base,137.1,-91.8,91.8,10.0
+legs,2,Base leg,base,137.1,-91.8,-91.8,10.0
+legs,3,Base leg,base,137.1,91.8,-91.8,10.0
+leg_caps,0,Leg cap,base,2.5,153.1,153.1,10.0
+leg_caps,1,Leg cap,base,2.5,-153.1,153.1,10.0
+leg_caps,2,Leg cap,base,2.5,-153.1,-153.1,10.0
+leg_caps,3,Leg cap,base,2.5,153.1,-153.1,10.0
+table_bolts,0,Table bolt,base,10.3,137.9,137.9,16.9
+table_bolts,1,Table bolt,base,10.3,-137.9,137.9,16.9
+table_bolts,2,Table bolt,base,10.3,-137.9,-137.9,16.9
+table_bolts,3,Table bolt,base,10.3,137.9,-137.9,16.9
+leg_screws,0,Countersunk screw,base,2.2,49.5,35.4,23.7
+leg_screws,1,Countersunk screw,base,2.2,62.2,76.4,23.7
+leg_screws,2,Countersunk screw,base,2.2,-35.4,49.5,23.7
+leg_screws,3,Countersunk screw,base,2.2,-76.4,62.2,23.7
+leg_screws,4,Countersunk screw,base,2.2,-49.5,-35.4,23.7
+leg_screws,5,Countersunk screw,base,2.2,-62.2,-76.4,23.7
+leg_screws,6,Countersunk screw,base,2.2,35.4,-49.5,23.7
+leg_screws,7,Countersunk screw,base,2.2,76.4,-62.2,23.7
+leg_nuts_inner,0,Tee nut,base,1.1,49.5,35.4,16.9
+leg_nuts_inner,1,Tee nut,base,1.1,-35.4,49.5,16.9
+leg_nuts_inner,2,Tee nut,base,1.1,-49.5,-35.4,16.9
+leg_nuts_inner,3,Tee nut,base,1.1,35.4,-49.5,16.9
+leg_nuts_outer,0,Tee nut,base,1.1,62.2,76.4,16.9
+leg_nuts_outer,1,Tee nut,base,1.1,-76.4,62.2,16.9
+leg_nuts_outer,2,Tee nut,base,1.1,-62.2,-76.4,16.9
+leg_nuts_outer,3,Tee nut,base,1.1,76.4,-62.2,16.9
+ring_outer,0,"Turntable ring, outer",base,147.4,0.0,0.0,33.7
+ring_bolts_outer,0,Countersunk bolt with lock nut,base,3.5,93.8,0.0,23.8
+ring_bolts_outer,1,Countersunk bolt with lock nut,base,3.5,0.0,93.8,23.8
+ring_bolts_outer,2,Countersunk bolt with lock nut,base,3.5,-93.8,0.0,23.8
+ring_bolts_outer,3,Countersunk bolt with lock nut,base,3.5,0.0,-93.8,23.8
+turn_stops,0,Stop bolt,base,5.5,-27.2,101.4,24.8
+turn_stops,1,Stop bolt,base,5.5,-104.2,13.2,24.8
+supply_cable,0,Supply cable,base,60.0,-133.4,-17.1,10.4
+cable_tie,0,Cable tie,base,1.0,-55.0,-12.0,21.6
+ring_inner,0,"Turntable ring, inner",turn,122.0,0.0,0.0,34.8
+turn_plate,0,Turning plate,turn,1149.0,-1.1,1.1,42.5
+ring_bolts_inner,0,Countersunk bolt with lock nut,turn,3.5,81.0,0.0,44.2
+ring_bolts_inner,1,Countersunk bolt with lock nut,turn,3.5,0.0,-81.0,44.2
+ring_bolts_inner,2,Countersunk bolt with lock nut,turn,3.5,-81.0,0.0,44.2
+ring_bolts_inner,3,Countersunk bolt with lock nut,turn,3.5,0.0,81.0,44.2
+turn_motor,0,Motor NEMA 17,turn,370.0,-81.0,96.5,70.1
+arm_motor,0,Motor NEMA 17,arm,370.0,-257.5,0.0,138.6
+turn_motor_screws,0,Cap screw,turn,0.9,-82.9,74.7,40.6
+turn_motor_screws,1,Cap screw,turn,0.9,-102.8,98.4,40.6
+turn_motor_screws,2,Cap screw,turn,0.9,-59.2,94.6,40.6
+turn_motor_screws,3,Cap screw,turn,0.9,-79.1,118.4,40.6
+pulley,0,Belt pulley,turn,11.4,-81.0,96.5,29.5
+belt,0,Turning belt,turn,3.5,-3.5,4.1,26.4
+turn_stop_pin,0,Stop bolt,turn,5.5,79.1,-69.0,43.3
+column_cable,0,Cable on the column,turn,25.0,21.1,-39.5,54.3
+front_column,0,Drive profile,turn,211.9,45.5,38.7,288.5
+rear_column,0,Drive profile,turn,211.9,-45.5,-38.7,288.5
+foot_sleeves,0,Foot sleeve,turn,22.9,45.5,38.7,63.5
+foot_sleeves,1,Foot sleeve,turn,22.9,-45.5,-38.7,63.5
+foot_angles,0,Foot angle,turn,103.5,21.3,38.7,58.0
+foot_angles,1,Foot angle,turn,103.5,69.7,38.7,58.0
+foot_angles,2,Foot angle,turn,103.5,-21.3,-38.7,58.0
+foot_angles,3,Foot angle,turn,103.5,-69.7,-38.7,58.0
+foot_angle_screws,0,Slot screw,turn,3.2,34.3,38.7,65.5
+foot_angle_screws,1,Slot screw,turn,3.2,34.3,38.7,79.5
+foot_angle_screws,2,Slot screw,turn,3.2,56.7,38.7,65.5
+foot_angle_screws,3,Slot screw,turn,3.2,56.7,38.7,79.5
+foot_angle_screws,4,Slot screw,turn,3.2,-34.3,-38.7,65.5
+foot_angle_screws,5,Slot screw,turn,3.2,-34.3,-38.7,79.5
+foot_angle_screws,6,Slot screw,turn,3.2,-56.7,-38.7,65.5
+foot_angle_screws,7,Slot screw,turn,3.2,-56.7,-38.7,79.5
+foot_angle_bolts,0,Cap screw,turn,3.2,16.0,49.7,50.6
+foot_angle_bolts,1,Cap screw,turn,3.2,16.0,27.7,50.6
+foot_angle_bolts,2,Cap screw,turn,3.2,75.0,27.7,50.6
+foot_angle_bolts,3,Cap screw,turn,3.2,75.0,49.7,50.6
+foot_angle_bolts,4,Cap screw,turn,3.2,-16.0,-49.7,50.6
+foot_angle_bolts,5,Cap screw,turn,3.2,-16.0,-27.7,50.6
+foot_angle_bolts,6,Cap screw,turn,3.2,-75.0,-27.7,50.6
+foot_angle_bolts,7,Cap screw,turn,3.2,-75.0,-49.7,50.6
+head_plate,0,Head plate,turn,351.6,0.0,0.0,545.8
+head_plate_screws_front,0,Slot screw,turn,3.1,56.2,38.7,503.5
+head_plate_screws_front,1,Slot screw,turn,3.1,56.2,38.7,489.5
+head_plate_screws_rear,0,Slot screw,turn,3.1,-56.2,-38.7,503.5
+head_plate_screws_rear,1,Slot screw,turn,3.1,-56.2,-38.7,489.5
+lift_motor_plate_screws,0,Slot screw,turn,3.1,34.8,38.7,503.5
+lift_motor_plate_screws,1,Slot screw,turn,3.1,34.8,38.7,489.5
+lift_motor_plate_screws,2,Slot screw,turn,3.1,-34.8,-38.7,503.5
+lift_motor_plate_screws,3,Slot screw,turn,3.1,-34.8,-38.7,489.5
+arm_motor_plate_screws,0,Slot screw,arm,3.1,-229.5,0.0,109.2
+arm_motor_plate_screws,1,Slot screw,arm,3.1,-215.5,0.0,109.2
+lift_sleeves,0,Drive sleeve,turn,31.6,46.0,38.7,515.1
+lift_sleeves,1,Drive sleeve,turn,31.6,-46.0,-38.7,515.1
+rear_sleeve,0,Drive sleeve,arm,31.6,-241.1,0.0,98.0
+lift_motor_plates,0,Motor plate,turn,68.0,31.0,38.7,520.3
+lift_motor_plates,1,Motor plate,turn,68.0,-31.0,-38.7,520.3
+arm_motor_plate,0,Motor plate,arm,68.0,-246.3,0.0,113.0
+lift_motors,0,Lift motor with brake,turn,600.0,-7.6,38.7,531.5
+lift_motors,1,Lift motor with brake,turn,600.0,7.6,-38.7,531.5
+lift_motor_screws,0,Cap screw,turn,0.8,32.4,54.2,547.0
+lift_motor_screws,1,Cap screw,turn,0.8,32.4,54.2,516.0
+lift_motor_screws,2,Cap screw,turn,0.8,32.4,23.2,547.0
+lift_motor_screws,3,Cap screw,turn,0.8,32.4,23.2,516.0
+lift_motor_screws,4,Cap screw,turn,0.8,-32.4,-54.2,547.0
+lift_motor_screws,5,Cap screw,turn,0.8,-32.4,-54.2,516.0
+lift_motor_screws,6,Cap screw,turn,0.8,-32.4,-23.2,547.0
+lift_motor_screws,7,Cap screw,turn,0.8,-32.4,-23.2,516.0
+arm_motor_screws,0,Cap screw,arm,0.8,-273.0,-15.5,111.6
+arm_motor_screws,1,Cap screw,arm,0.8,-242.0,-15.5,111.6
+arm_motor_screws,2,Cap screw,arm,0.8,-273.0,15.5,111.6
+arm_motor_screws,3,Cap screw,arm,0.8,-242.0,15.5,111.6
+lift_pulleys,0,Drive pulley,turn,6.0,40.9,38.7,531.5
+lift_pulleys,1,Drive pulley,turn,6.0,-40.9,-38.7,531.5
+drive_pulley,0,Drive pulley,arm,6.0,-257.5,0.0,103.1
+lift_belts,0,Drive belt,turn,9.4,45.5,38.7,290.0
+lift_belts,1,Drive belt,turn,9.4,-45.5,-38.7,290.0
+lift_idlers,0,Idler pulley,turn,9.0,45.5,38.7,48.5
+lift_idlers,1,Idler pulley,turn,9.0,-45.5,-38.7,48.5
+idler,0,Idler pulley,arm,9.0,113.5,0.0,98.5
+lift_idler_pins,0,Axle pin,turn,3.7,45.5,38.7,48.5
+lift_idler_pins,1,Axle pin,turn,3.7,-45.5,-38.7,48.5
+stop_button,0,Stop button,turn,140.0,0.0,0.0,594.8
+stop_button_bolts,0,Button box screw,turn,4.9,20.0,0.0,557.7
+stop_button_bolts,1,Button box screw,turn,4.9,-20.0,0.0,557.7
+stop_cable,0,Cable of the stop button,turn,18.0,-44.3,-55.9,357.2
+pi_box_base,0,Box for the Raspberry Pi,turn,75.0,4.5,-67.8,100.3
+pi_box_lid,0,Lid of the Raspberry Pi box,turn,43.0,4.3,-98.2,100.4
+box_spacers,0,Box spacer,turn,1.9,53.5,-68.0,52.5
+box_spacers,1,Box spacer,turn,1.9,53.5,-81.0,52.5
+box_spacers,2,Box spacer,turn,1.9,-46.5,-68.0,52.5
+box_spacers,3,Box spacer,turn,1.9,-46.5,-81.0,52.5
+box_screws,0,Low bolt,turn,2.8,-46.5,-68.0,54.0
+box_screws,1,Low bolt,turn,2.8,-46.5,-81.0,54.0
+box_screws,2,Low bolt,turn,2.8,53.5,-68.0,54.0
+box_screws,3,Low bolt,turn,2.8,53.5,-81.0,54.0
+motor_board,0,Motor board,turn,45.0,-17.6,-72.1,103.3
+motor_board_screws,0,Board screw,turn,1.6,-53.0,-65.1,73.5
+motor_board_screws,1,Board screw,turn,1.6,5.0,-65.1,73.5
+motor_board_screws,2,Board screw,turn,1.6,-53.0,-65.1,122.5
+motor_board_screws,3,Board screw,turn,1.6,5.0,-65.1,122.5
+pi_board,0,Raspberry Pi,turn,11.0,37.2,-93.5,119.3
+pi_board_screws,0,Board screw,turn,1.6,5.5,-97.2,109.5
+pi_board_screws,1,Board screw,turn,1.6,63.5,-97.2,109.5
+pi_board_screws,2,Board screw,turn,1.6,5.5,-97.2,132.5
+pi_board_screws,3,Board screw,turn,1.6,63.5,-97.2,132.5
+box_fan,0,Box fan,turn,9.0,-24.0,-94.5,113.0
+box_fan_screws,0,Fan screw,turn,1.5,-40.0,-94.6,97.0
+box_fan_screws,1,Fan screw,turn,1.5,-8.0,-94.6,97.0
+box_fan_screws,2,Fan screw,turn,1.5,-40.0,-94.6,129.0
+box_fan_screws,3,Fan screw,turn,1.5,-8.0,-94.6,129.0
+pi_converter,0,Converter for the Raspberry Pi,turn,60.0,19.6,-73.1,152.1
+converter,0,Converter for the claw,turn,45.0,87.5,-73.5,82.5
+front_lift_plate,0,Small plate,lift_front,36.5,45.3,23.1,113.5
+rear_lift_plate,0,Small plate,lift_rear,36.5,-45.3,-23.1,113.5
+arm_plate_front,0,Small plate,plate_front,36.5,45.5,15.6,98.7
+arm_plate_rear,0,Small plate,plate_rear,36.5,-45.5,-15.6,98.3
+front_lift_wheels,0,Small V-wheel,lift_front,9.0,29.8,36.4,96.5
+front_lift_wheels,1,Small V-wheel,lift_front,9.0,29.8,36.4,130.5
+rear_lift_wheels,0,Small V-wheel,lift_rear,9.0,-29.8,-36.4,96.5
+rear_lift_wheels,1,Small V-wheel,lift_rear,9.0,-29.8,-36.4,130.5
+arm_plate_front_wheels,0,Small V-wheel,plate_front,9.0,62.5,2.3,114.2
+arm_plate_front_wheels,1,Small V-wheel,plate_front,9.0,28.5,2.3,114.2
+arm_plate_rear_wheels,0,Small V-wheel,plate_rear,9.0,-28.5,-2.3,82.8
+arm_plate_rear_wheels,1,Small V-wheel,plate_rear,9.0,-62.5,-2.3,82.8
+front_lift_cams,0,"Small V-wheel, adjustable",lift_front,11.0,61.2,36.2,96.5
+front_lift_cams,1,"Small V-wheel, adjustable",lift_front,11.0,61.2,36.2,130.5
+rear_lift_cams,0,"Small V-wheel, adjustable",lift_rear,11.0,-61.2,-36.2,96.5
+rear_lift_cams,1,"Small V-wheel, adjustable",lift_rear,11.0,-61.2,-36.2,130.5
+arm_plate_front_cams,0,"Small V-wheel, adjustable",plate_front,11.0,62.5,2.5,82.8
+arm_plate_front_cams,1,"Small V-wheel, adjustable",plate_front,11.0,28.5,2.5,82.8
+arm_plate_rear_cams,0,"Small V-wheel, adjustable",plate_rear,11.0,-28.5,-2.5,114.3
+arm_plate_rear_cams,1,"Small V-wheel, adjustable",plate_rear,11.0,-62.5,-2.5,114.3
+front_lift_clamps,0,Belt clamp,lift_front,2.0,45.5,28.8,131.5
+front_lift_clamps,1,Belt clamp,lift_front,2.0,45.5,28.8,95.5
+rear_lift_clamps,0,Belt clamp,lift_rear,2.0,-45.5,-28.8,131.5
+rear_lift_clamps,1,Belt clamp,lift_rear,2.0,-45.5,-28.8,95.5
+belt_clamps,0,Belt clamp,plate_front,2.0,27.5,9.9,98.5
+belt_clamps,1,Belt clamp,plate_front,2.0,63.5,9.9,98.5
+front_pivot_washer,0,Pivot washer,lift_front,0.4,45.5,19.4,113.5
+rear_pivot_washer,0,Pivot washer,lift_rear,0.4,-45.5,-19.4,113.5
+front_pivot_bolt,0,Pivot bolt,lift_front,4.0,45.5,17.4,113.5
+rear_pivot_bolt,0,Pivot bolt,lift_rear,4.0,-45.5,-17.4,113.5
+arm,0,Drive profile,arm,160.5,-70.5,0.0,98.5
+rear_sleeve_screws,0,Slot screw,arm,2.7,-229.5,0.0,89.5
+rear_sleeve_screws,1,Slot screw,arm,2.7,-215.5,0.0,89.5
+front_sleeve_screws,0,Slot screw,arm,2.7,96.5,0.0,107.5
+front_sleeve_screws,1,Slot screw,arm,2.7,82.5,0.0,107.5
+front_sleeve_screws_low,0,Slot screw,arm,2.7,96.5,0.0,89.5
+front_sleeve_screws_low,1,Slot screw,arm,2.7,82.5,0.0,89.5
+arm_belt,0,Drive belt,arm,7.3,-72.0,0.0,98.5
+front_sleeve,0,Claw sleeve,arm,33.5,109.6,0.0,98.6
+idler_bolt,0,Idler bolt,arm,7.3,113.5,0.0,93.3
+idler_washer_low,0,Brake washer,arm,0.3,113.5,0.0,103.8
+idler_washer_high,0,Brake washer,arm,0.3,113.5,0.0,106.8
+idler_spring_low,0,Wave washer,arm,0.3,113.5,0.0,105.3
+idler_spring_high,0,Wave washer,arm,0.3,113.5,0.0,108.3
+claw,0,Claw,arm,115.0,174.8,0.0,96.6
+finger_left,0,Claw finger,finger_left,18.0,221.8,47.9,80.0
+finger_right,0,Claw finger,finger_right,18.0,221.8,-47.9,80.0
+claw_bolt_a,0,Claw bolt,arm,4.3,128.5,0.0,86.9
+claw_bolt_b,0,Claw bolt,arm,4.3,138.5,0.0,86.9

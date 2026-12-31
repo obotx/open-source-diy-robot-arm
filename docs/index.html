@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenBuild Stripe: a belt-driven robot arm for your table</title>
+<meta name="description" content="Move it in the browser, watch how it is assembled, then build it: an open-source robot arm from V-Slot profiles, belts, NEMA 17 motors and a Raspberry Pi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23143d46'/%3E%3Cpath d='M8 5h4v22H8zM16 5h4v22h-4z' fill='%23c6cbd0'/%3E%3Cpath d='M4 13h21v5H4z' fill='%23e8742a'/%3E%3Cpath d='M25 11h4v2h-2v5h2v2h-4z' fill='%23c6cbd0'/%3E%3C/svg%3E">
+<meta property="og:title" content="OpenBuild Stripe: a belt-driven robot arm for your table">
+<meta property="og:description" content="Move it in the browser, watch how it is assembled, then build it.">
+<meta property="og:image" content="https://obotx.github.io/open-source-diy-robot-arm/images/social.jpg">
+<meta property="og:url" content="https://obotx.github.io/open-source-diy-robot-arm/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(assets/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(assets/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(assets/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(assets/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+
+/* the colours of the arm: table top, painted plates, studio */
+:root{color-scheme:light;--petrol:#143d46;--top:#1f525d;--line:#3b7380;--orange:#e8742a;--studio:#cdd9db;--paper:#f4f7f7;--ink:#122a30;--mute:#4b636a;--hair:#d3dddf;--link:#1b5b69}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0d2127;--ink:#e6f0f1;--mute:#9db5ba;--hair:#27444c;--link:#8cc3cd}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Barlow,"Segoe UI",system-ui,sans-serif}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:600;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h3{font-size:clamp(26px,2.4vw,32px)}
+p{margin:0}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding:clamp(56px,8vw,112px) 0 0}
+.lead{color:var(--mute);font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:60ch;margin-top:16px}
+.btn{display:inline-block;font-weight:600;text-decoration:none;border-radius:6px;padding:13px 22px;background:var(--orange);color:#1d0e03;border:2px solid var(--orange)}
+.btn:hover{background:#f58a45;border-color:#f58a45}
+.btn.line{background:transparent;color:#122a30;border-color:#4b6d75}
+.btn.line:hover{background:#ffffff59}
+
+/* first screen: the arm stands on the right, its table runs out of the picture */
+#top{position:relative;background:var(--studio);color:#122a30;overflow:hidden}
+#top .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%}
+#top .in{position:relative;min-height:min(53vw,860px);display:flex;flex-direction:column}
+nav.main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 26px;padding:18px 0;font-weight:500;width:66%}
+nav.main a{color:#122a30;text-decoration:none;padding:6px 0}
+nav.main a:hover{text-decoration:underline}
+nav.main a:first-child{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;font-size:26px;margin-right:14px}
+.say{margin-block:auto;padding:24px 0 60px;width:min(100%,45%)}
+h1{font-size:clamp(50px,7.4vw,112px);line-height:.9;letter-spacing:-.01em}
+.say p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin-top:22px;max-width:38ch}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+/* the three pages */
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) 40px}
+.screens article:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.shot{display:block;border:1px solid var(--hair);border-radius:8px;overflow:hidden;background:#fff}
+.shot img,.shot video{width:100%}
+.screens p{margin:12px 0 18px;color:var(--mute);max-width:52ch}
+.screens article:not(:first-child) h3{margin-top:20px}
+.more{font-weight:600}
+
+/* the table from above, one square is 10 cm */
+#table{margin-top:clamp(56px,8vw,112px);padding:0;background:var(--top);color:#fff}
+#table .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 56px;align-items:center}
+#field{display:block;width:calc(100% + (100vw - min(1200px,100vw - 40px))/2);margin-left:calc((100vw - min(1200px,100vw - 40px))/-2);height:auto;touch-action:pan-y;cursor:crosshair}
+#field:focus-visible{outline-offset:-6px}
+#field text{font:500 14px Barlow,"Segoe UI",sans-serif;fill:#a9cbd2}
+#table .txt{padding:clamp(36px,5vw,72px) 0}
+#table p{color:#d5e6e9;margin-top:14px;max-width:46ch}
+#now{display:flex;gap:28px;font-size:clamp(20px,2vw,26px);font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+#now span{display:block;font-size:16px;font-weight:400;color:#bcd6db}
+dl{display:grid;grid-template-columns:1fr auto;margin:24px 0 0}
+dt,dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+dt{color:#bcd6db;padding-right:20px}
+dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#table a{color:#ffbf94}
+
+/* how it moves */
+.how{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 28px;margin-top:36px}
+.how figure{margin:0}
+.how figure:nth-child(1){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.how figure:nth-child(2){grid-column:1/7}
+.how figure:nth-child(3){grid-column:7/13}
+.how img{border-radius:8px;width:100%}
+figcaption{margin-top:12px;color:var(--mute);max-width:56ch}
+figcaption b{display:block;color:var(--ink);font-weight:600}
+
+#parts{margin-top:clamp(56px,8vw,112px);padding:0;background:linear-gradient(90deg,#1e3d45,#1f4047 50%,#28464f);color:#fff}
+#parts img{width:100%}
+#parts .wrap{padding:34px 0 42px;display:flex;flex-wrap:wrap;gap:10px 48px;align-items:baseline;justify-content:space-between}
+#parts p{max-width:54ch}
+#parts a{color:#ffbf94}
+
+ol{list-style:none;counter-reset:s;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px}
+ol li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;padding:18px 0;border-top:1px solid var(--hair)}
+ol li::before{content:counter(s);font:600 44px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--orange)}
+ol a{font-weight:600}
+ol span{display:block;color:var(--mute);line-height:1.45}
+
+.last{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;padding-bottom:clamp(56px,8vw,112px)}
+.last p{margin-top:14px;color:var(--mute)}
+.last ul{list-style:none;margin:14px 0 0;padding:0}
+.last li{border-bottom:1px solid var(--hair)}
+.last li a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font-weight:600}
+.last li span{color:var(--mute);font-weight:400;white-space:nowrap}
+footer{border-top:1px solid var(--hair);padding:26px 0 40px;color:var(--mute);font-size:16px}
+
+@media (max-width:860px){
+  #top{display:flex;flex-direction:column}
+  #top .in{display:contents}
+  nav.main{order:1;width:auto;margin:0 20px;padding:12px 0;gap:0 20px;font-size:17px}
+  nav.main a:first-child{width:100%}
+  #top .pic{order:2;position:static;height:auto;aspect-ratio:1/1.02;object-position:88% 60%}
+  .say{order:3;width:auto;margin:0 20px;padding:26px 0 36px}
+  .screens,.screens article:first-child,#table .wrap,.how figure:nth-child(1),.last{grid-template-columns:minmax(0,1fr)}
+  .how figure:nth-child(n){grid-column:1/-1}
+  #field{width:calc(100% + 40px);margin:0 -20px}
+  #table .txt{padding:0 0 40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top">
+  <img class="pic" src="images/arm.webp" width="2560" height="1360" alt="The arm on a petrol-coloured table top holds a can with the label 500 g. Its two columns stand on an orange turning plate, a red stop button sits on top.">
+  <div class="wrap in">
+    <nav class="main" aria-label="Main"><a href="#top">OpenBuild Stripe</a><a href="simulation.html">Simulation</a><a href="3d-model.html">3D model</a><a href="assembly.html">Assembly</a><a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/README.md">Documentation</a><a href="https://github.com/obotx/open-source-diy-robot-arm">Files on GitHub</a></nav>
+    <div class="say">
+      <h1>A robot arm that runs on belts</h1>
+      <p>Four NEMA 17 motors, V-Slot profiles, a ready-made claw and a Raspberry Pi. It lifts 500 g, reaches 33 cm around its turning axis and bolts to your table. You do not need a 3D printer.</p>
+      <div class="go"><a class="btn" href="simulation.html">Open the simulation</a><a class="btn line" href="3d-model.html">Open the 3D model</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" aria-label="Try it">
+  <div class="screens">
+    <article>
+      <a class="shot" href="simulation.html"><video id="clip" src="images/simulation.mp4" poster="images/simulation-clip.jpg" width="960" height="600" muted loop playsinline preload="metadata" aria-label="Moving picture of the simulation: the arm takes a can from the table, puts it on a stand and brings it back"></video></a>
+      <div><h2>Move it in your browser</h2><p>Start the demo with the can, move every axis or hold a key. Press the red button and see how far the arm sinks until its brakes hold. The pull on the belts runs along below.</p><a class="btn" href="simulation.html">Open the simulation</a></div>
+    </article>
+    <article>
+      <a class="shot" href="3d-model.html"><img src="images/3d-model-part.png" width="1600" height="1000" loading="lazy" alt="The 3D model page: one part is chosen, all others are transparent"></a>
+      <h3>Click any part</h3><p>Turn the model and open the electronics box. A click on a part shows its size, its shop with the price, its drawing and its assembly step.</p><a class="more" href="3d-model.html">Open the 3D model</a>
+    </article>
+    <article>
+      <a class="shot" href="assembly.html"><img src="images/assembly.png" width="1600" height="1000" loading="lazy" alt="The assembly page: the turning plate hovers above the base, with parts, tools and text beside it"></a>
+      <h3>Watch how it goes together</h3><p>15 steps from the legs to the table. In every step the new parts fly into their places, and you can stop them on the way.</p><a class="more" href="assembly.html">Open the assembly</a>
+    </article>
+  </div>
+</section>
+
+<section id="table" aria-labelledby="tt">
+  <div class="wrap">
+    <svg id="field" viewBox="-430 -400 860 800" tabindex="0" role="img" aria-label="The arm from above on a 10 cm grid. It turns towards the pointer. With the keyboard: left and right turn it, up and down change the reach.">
+      <defs><pattern id="g" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 0H100M0 0V100" fill="none" stroke="#2f6673" stroke-width="1.4"/></pattern><linearGradient id="f"><stop offset=".72" stop-color="#1f525d" stop-opacity="0"/><stop offset="1" stop-color="#1f525d"/></linearGradient></defs>
+      <rect x="-430" y="-400" width="860" height="800" fill="url(#g)"/><rect x="-430" y="-400" width="861" height="800" fill="url(#f)"/>
+      <path d="M-256.2 -215A334.5 334.5 0 1 1 -256.2 215L-172 144.3A224.5 224.5 0 1 0 -172 -144.3Z" fill="#fff" fill-opacity=".09" stroke="#9cc4cc" stroke-width="1.6"/>
+      <g id="marks"></g>
+      <image href="images/top-base.webp" x="-190" y="-190" width="380" height="380"/>
+      <g id="turning">
+        <image href="images/top-plate.webp" x="-190" y="-190" width="380" height="380"/>
+        <image id="slider" href="images/top-arm.webp" x="-300" y="-70" width="560" height="140"/>
+        <image href="images/top-cars.webp" x="-190" y="-190" width="380" height="380"/>
+        <image href="images/top-top.webp" x="-190" y="-190" width="380" height="380"/>
+      </g>
+      <g id="aim" fill="none" stroke="#fff" stroke-width="2" opacity="0"><circle r="13"/><path d="M-22 0H-6M6 0H22M0 -22V-6M0 6V22"/></g>
+    </svg>
+    <div class="txt">
+      <h2 id="tt">Point where it should go</h2>
+      <p>One square is 10 cm. The arm follows your pointer with its real speed. The light ring is what the claw reaches with a level arm.</p>
+      <p id="now"><b id="nt">0°<span>Turn</span></b><b id="nr">28 cm<span>Reach</span></b></p>
+      <dl>
+        <dt>Load in every position</dt><dd>500 g</dd>
+        <dt>Height of the claw</dt><dd>2 to 56 cm</dd>
+        <dt>Tilt</dt><dd>37° up and down</dd>
+        <dt>Claw opens to</dt><dd>9 cm</dd>
+        <dt>Height of the arm</dt><dd>64 cm</dd>
+        <dt>Weight</dt><dd>about 10 kg</dd>
+      </dl>
+      <p><a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/01-dimensions.md">All dimensions</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>The belts hide in the profiles</h2>
+  <p class="lead">Each straight axis is one aluminium profile, 20 mm thick, with a belt in its slots. When both lifts move together, the arm rises. When they move by different distances, it tilts.</p>
+  <div class="how">
+    <figure><img src="images/belt.jpg" width="1600" height="1070" loading="lazy" alt="The front column cut across: the black belt lies in two of its slots, the front carriage rolls along the other two, and the arm passes in front"><figcaption><b>One drive, three times.</b>The front column, cut across. The belt goes up in one slot, round the pulley on the motor and down in the slot opposite. Both lifts and the arm use the same parts.</figcaption></figure>
+    <figure><img src="images/claw.jpg" width="1600" height="1070" loading="lazy" alt="The claw holds a can from the left and right"><figcaption><b>A claw from the shop.</b>It comes with its servo and closes from both sides.</figcaption></figure>
+    <figure><img src="images/box.jpg" width="1600" height="1070" loading="lazy" alt="The open electronics box with the motor board. Its lid with the fan and the Raspberry Pi lies in front of it"><figcaption><b>One box for everything.</b>A motor board for four motors in the box, the Raspberry Pi and a fan in its lid.</figcaption></figure>
+  </div>
+</section>
+
+<section id="parts">
+  <img src="images/parts.jpg" width="2400" height="1240" loading="lazy" alt="All parts of the arm laid out side by side">
+  <div class="wrap"><h2>28 pieces to make</h2><p>Six plates come from a laser cutting service, the rest is sawn and drilled. Everything else is bought, about 2,250 zł (roughly €530) in all. <a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/03-shopping-list.md">Open the shopping list</a></p></div>
+</section>
+
+<section class="wrap">
+  <h2>Build it</h2>
+  <ol>
+    <li><div><a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/02-parts-to-make.md">Make the parts</a><span>With a drawing for every piece and files for the laser.</span></div></li>
+    <li><div><a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/03-shopping-list.md">Buy the rest</a><span>Every part with its shop and its price.</span></div></li>
+    <li><div><a href="assembly.html">Assemble it</a><span>15 steps in 3D, or <a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/04-assembly.md">on paper</a>.</span></div></li>
+    <li><div><a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/05-wiring.md">Wire it</a><span>One supply, one stop button, four motors.</span></div></li>
+    <li><div><a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/06-first-start.md">Start it</a><span>Check the directions, set the claw, press Home.</span></div></li>
+    <li><div><a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/07-software.md">Program it</a><span>A few lines of Python move the arm.</span></div></li>
+  </ol>
+</section>
+
+<section class="wrap last">
+  <div>
+    <h2>Nobody has built it yet</h2>
+    <p>The design is checked in CAD, in calculations and in simulation: no parts touch in 2,541 positions, and the control program passes its tests. Brakes, belts and claw can only be tested on a real arm.</p>
+    <p>Let someone with experience check the design before you use it, and read <a href="https://github.com/obotx/open-source-diy-robot-arm/blob/main/docs/08-safety.md">Safety and open points</a> before you switch one on.</p>
+  </div>
+  <div>
+    <h2>Download</h2>
+    <ul>
+      <li><a href="https://github.com/obotx/open-source-diy-robot-arm/archive/refs/heads/main.zip">Everything <span>ZIP</span></a></li>
+      <li><a href="https://github.com/obotx/open-source-diy-robot-arm/raw/main/docs/downloads/openbuild-stripe-cad.zip">CAD files <span>STEP</span></a></li>
+      <li><a href="https://github.com/obotx/open-source-diy-robot-arm/raw/main/docs/downloads/openbuild-stripe-workshop.zip">Cutting files and drawings <span>DXF, PDF</span></a></li>
+      <li><a href="build-guide.pdf">Build guide <span>PDF</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 obotx. Licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: build it, change it and share it, but not for money. An independent project, not connected with OpenBuilds. The pages use three.js (MIT) and the font Barlow (SIL Open Font License).</div></footer>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the clip plays only while it is in sight
+  const clip = $('#clip'), seen = (el, at, f) => { if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => f(e.isIntersecting), { threshold: at }).observe(el); };
+  if (!calm) seen(clip, 0.3, (on) => { if (on) clip.play().catch(() => {}); else clip.pause(); });
+
+  // the arm from above: limits, top speeds and accelerations of the control program
+  const field = $('#field'), CLAW = 224.5, SLIDE = 110, TURN = 140, V = [50, 90], A = [90, 400];
+  const now = [0, 55], speed = [0, 0];
+  let aim = [0, 55], own = false, visible = false, last = 0, running = false;
+  const NS = 'http://www.w3.org/2000/svg', rad = Math.PI / 180;
+  for (let a = -140; a <= 140; a += 20) {
+    const t = document.createElementNS(NS, 'text'), r = 358;
+    t.setAttribute('x', r * Math.cos(a * rad)); t.setAttribute('y', -r * Math.sin(a * rad) + 5); t.setAttribute('text-anchor', 'middle');
+    t.textContent = (a < 0 ? '−' : '') + Math.abs(a) + '°';
+    $('#marks').append(t);
+  }
+  const put = () => {
+    $('#turning').setAttribute('transform', `rotate(${-now[0]})`);
+    $('#slider').setAttribute('x', -300 + now[1]);
+    $('#nt').firstChild.nodeValue = (now[0] < -0.5 ? '−' : '') + Math.abs(now[0]).toFixed(0) + '°';
+    $('#nr').firstChild.nodeValue = ((CLAW + now[1]) / 10).toFixed(0) + ' cm';
+  };
+  const frame = (t) => {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    let busy = false;
+    for (const i of [0, 1]) {
+      const d = aim[i] - now[i], want = Math.sign(d) * Math.min(V[i], Math.sqrt(2 * A[i] * Math.abs(d)) * 0.92);
+      speed[i] += Math.max(-A[i] * dt, Math.min(A[i] * dt, want - speed[i]));
+      if (Math.abs(d) < 0.25 && Math.abs(speed[i]) < 4) { now[i] = aim[i]; speed[i] = 0; } else { now[i] += speed[i] * dt; busy = true; }
+    }
+    put();
+    if (busy && visible) requestAnimationFrame(frame); else running = false;
+  };
+  const go = (turn, slide) => {
+    aim = [Math.max(-TURN, Math.min(TURN, turn)), Math.max(0, Math.min(SLIDE, slide))];
+    if (calm) { now[0] = aim[0]; now[1] = aim[1]; put(); } else if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  };
+  const point = (e) => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(field.getScreenCTM().inverse()), r = Math.hypot(p.x, p.y), a = Math.atan2(-p.y, p.x) / rad;
+    if (r < 60) return;
+    own = true;
+    go(a, r - CLAW);
+    const q = (CLAW + aim[1]);
+    $('#aim').setAttribute('transform', `translate(${q * Math.cos(aim[0] * rad)} ${-q * Math.sin(aim[0] * rad)})`);
+    $('#aim').setAttribute('opacity', 1);
+  };
+  field.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.pressure) point(e); });
+  field.addEventListener('pointerdown', point);
+  field.addEventListener('pointerleave', () => $('#aim').setAttribute('opacity', 0));
+  field.addEventListener('keydown', (e) => {
+    const s = { ArrowLeft: [10, 0], ArrowRight: [-10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
+    if (s) { e.preventDefault(); own = true; go(aim[0] + s[0], aim[1] + s[1]); }
+  });
+  // until somebody points at it, the arm shows its range by itself
+  const TOUR = [[70, 100], [-55, 10], [-120, 80], [20, 110], [0, 55]];
+  let k = 0;
+  seen(field, 0.35, (on) => { visible = on; if (on) go(...aim); });
+  if (!calm) setInterval(() => { if (visible && !own && !running) go(...TOUR[k++ % TOUR.length]); }, 1100);
+  put();
+}
+</script>
+</body>
+</html>

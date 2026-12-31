@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenBuild Stripe arm: simulation</title>
+<meta name="description" content="Move an open-source belt-driven robot arm in the browser: pick up a can, tilt, turn and slide the arm, press the red button and watch the pull on every belt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23143d46'/%3E%3Cpath d='M8 5h4v22H8zM16 5h4v22h-4z' fill='%23c6cbd0'/%3E%3Cpath d='M4 13h21v5H4z' fill='%23e8742a'/%3E%3Cpath d='M25 11h4v2h-2v5h2v2h-4z' fill='%23c6cbd0'/%3E%3C/svg%3E">
+<meta property="og:title" content="OpenBuild Stripe arm: simulation">
+<meta property="og:description" content="Move an open-source belt-driven robot arm in the browser and watch the pull on every belt.">
+<meta property="og:image" content="https://obotx.github.io/open-source-diy-robot-arm/images/social.jpg">
+<meta property="og:url" content="https://obotx.github.io/open-source-diy-robot-arm/simulation.html">
+<style>
+/*FONTS*/
+:root{color-scheme:light;--bg:#f4f7f7;--sky:#dde8e9;--ink:#122a30;--mute:#4b636a;--hair:#d3dddf;--petrol:#143d46;--petrol2:#1f525d;--edge:#4c7d87;--orange:#e8742a;--red:#cc2f28;--s1:#1f7fc4;--s2:#e8742a;--s3:#0a9d86}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d2127;--sky:#15323a;--ink:#e6f0f1;--mute:#9db5ba;--hair:#27444c;--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+#app{display:grid;grid-template:"view panel" minmax(0,1fr) "chart panel" auto / minmax(0,1fr) 352px;height:100%}
+
+/* 3D view */
+#view{grid-area:view;position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--bg))}
+#view canvas{display:block;touch-action:none;outline-offset:-3px}
+#view.button canvas{cursor:pointer}
+#head{position:absolute;left:20px;top:16px;right:290px;pointer-events:none}
+#head,#hint{text-shadow:0 0 4px var(--sky),0 0 4px var(--sky),0 0 10px var(--sky)}
+.links{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
+.links a{color:inherit;text-underline-offset:3px;padding:5px 0}
+#head .links{color:var(--mute);pointer-events:auto;width:fit-content;margin:-6px 0 4px}
+#head .links a:hover{color:var(--ink)}
+aside .links{display:none;margin-top:20px;border-top:1px solid var(--edge);padding-top:14px;font-size:16px}
+h1{font-size:clamp(24px,2.7vw,34px);line-height:1.05;font-weight:600;margin:0 0 8px}
+#state{display:flex;align-items:center;gap:9px;margin:0;font-size:18px;font-weight:500}
+#state::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:#1f9e5a}
+#state[data-s=work]::before{background:var(--orange)}
+#state[data-s=fault]::before{background:var(--red);border-radius:2px}
+#touch{margin:6px 0 0;font-weight:500}
+#touch::before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:2px;background:var(--red)}
+#touch[hidden]{display:none}
+#wait{position:absolute;inset:45% 20px auto;text-align:center;color:var(--mute);margin:0}
+#hint{position:absolute;right:20px;top:16px;margin:0;color:var(--mute);pointer-events:none;text-align:right;font-size:15px}
+#tags[hidden]{display:none}
+#tags span{position:absolute;left:0;top:0;color:#8c3d06;font-weight:600;font-size:16px;pointer-events:none;white-space:nowrap;background:color-mix(in srgb,var(--bg) 84%,transparent);border-radius:4px;padding:1px 7px;transition:background .2s,color .2s}
+#tags span.on{background:var(--orange);color:#1d0e03}
+@media (prefers-color-scheme:dark){#tags span{color:#ffb27c}}
+
+/* panel */
+aside{grid-area:panel;background:var(--petrol);color:#fff;overflow-y:auto;padding:18px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+h2{font-size:18px;font-weight:600;margin:20px 0 8px}
+h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:500;color:#fff;background:var(--petrol2);border:1px solid var(--edge);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:#a5cdd4}
+button[aria-pressed=true],button.main{background:var(--orange);border-color:var(--orange);color:#1d0e03}
+button.main{width:100%;font-weight:600;margin-bottom:8px}
+button.red{background:var(--red);border-color:#ec8781;color:#fff;width:100%;font-weight:600}
+button:disabled{opacity:.45;cursor:default;border-color:var(--edge)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grow>button{flex:1 1 auto}
+#presets{display:grid;grid-template-columns:1fr 1fr}
+label{display:flex;justify-content:space-between;gap:12px;margin:10px 0 0}
+label output{color:#ffd0ae;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var(--orange);background:none}
+#why{margin:8px 0 0;color:#ffd0ae;min-height:1.45em}
+.note{margin:8px 0 0;color:#cbe0e4}
+kbd{font:inherit;font-weight:600;color:#fff}
+details{margin-top:20px;border-top:1px solid var(--edge);padding-top:10px}
+summary{font-size:18px;font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 10px;color:#dcebed}
+
+/* chart */
+#chart{grid-area:chart;border-top:1px solid var(--hair);padding:12px 20px 12px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:4px 24px}
+#chart h2{grid-column:1/-1;margin:0;font-size:16px}
+#plot{position:relative;height:158px}
+#plot svg{display:block;width:100%;height:100%;overflow:visible}
+#plot text{font:13px Barlow,"Segoe UI",system-ui,sans-serif;fill:var(--mute);font-variant-numeric:tabular-nums}
+#plot .name{fill:var(--ink);font-weight:500}
+#tip{position:absolute;top:4px;left:0;background:var(--bg);border:1px solid var(--hair);border-radius:6px;padding:6px 10px;font-size:14px;pointer-events:none;box-shadow:0 2px 8px rgba(10,35,42,.16);white-space:nowrap}
+#tip[hidden]{display:none}
+#tip div{display:flex;align-items:center;gap:8px}
+#tip b{font-weight:600;font-variant-numeric:tabular-nums}
+.key{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle}
+table{border-collapse:collapse;font-size:15px;align-self:start;width:100%}
+th,td{text-align:right;font-weight:400;padding:4px 0 4px 10px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{color:var(--mute)}
+th .key{margin-right:8px}
+
+@media (max-width:860px){
+  html,body{height:auto}
+  #app{display:flex;flex-direction:column;height:auto}
+  html{scroll-padding-top:calc(clamp(220px,46svh,460px) + 44px)}
+  /* the picture stays in sight while the controls scroll below it */
+  #view{position:sticky;top:0;z-index:2;height:46vh;height:clamp(220px,46svh,460px);flex:none}
+  #head{left:16px;top:12px;right:16px}
+  #head .links{display:none}
+  h1{font-size:22px;margin-bottom:4px}
+  #tags span{font-size:14px;padding:0 5px}
+  aside .links{display:flex}
+  .links a{padding:10px 0}
+  #state{font-size:16px}
+  #hint{display:none}
+  aside{overflow:visible}
+  #keys{display:none}
+  #chart{order:3;grid-template-columns:minmax(0,1fr);padding:16px}
+}
+@media (prefers-reduced-motion:reduce){#tags span{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view">
+    <div id="head"><nav class="links" aria-label="Other pages"><a href="index.html">Start page</a><a href="3d-model.html">3D model</a><a href="assembly.html">Assembly</a><a href="https://github.com/obotx/open-source-diy-robot-arm">Files on GitHub</a></nav><h1>OpenBuild Stripe arm</h1><p id="state" role="status">Preparing</p><p id="touch" role="status" hidden>The claw touches the stand</p></div>
+    <div id="tags" aria-hidden="true"><span data-t="turn">Turn</span><span data-t="front">Front lift</span><span data-t="rear">Rear lift</span><span data-t="slide">Slide</span><span data-t="claw">Claw</span></div>
+    <p id="wait">Preparing the 3D model</p>
+    <p id="hint">Drag to turn, scroll to zoom.<br>You can press the red button on the arm.</p>
+  </main>
+
+  <aside>
+    <h2>Demo</h2>
+    <button class="main" id="demo">Move the can</button>
+    <div class="row grow"><button id="tour">Show every movement</button></div>
+    <div class="row grow" style="margin-top:8px"><button id="stop">Stop</button><button id="home">Home</button><button id="park">Park</button></div>
+
+    <h2>Arm</h2>
+    <div class="row grow" id="presets"></div>
+    <div id="sliders"></div>
+    <p id="why" role="status"></p>
+    <p class="note" id="keys">Or hold a key: <kbd>A</kbd> <kbd>D</kbd> turn, <kbd>W</kbd> <kbd>S</kbd> reach, <kbd>R</kbd> <kbd>F</kbd> height, <kbd>Q</kbd> <kbd>E</kbd> claw.</p>
+
+    <h2>Weight in the claw</h2>
+    <div class="row grow" id="weights"><button data-kg="0">None</button><button data-kg="0.2">200 g</button><button data-kg="0.5">500 g</button></div>
+
+    <h2>Red stop button on the arm</h2>
+    <button class="red" id="cut">Press: power off</button>
+
+    <h2>View</h2>
+    <div class="row grow"><button id="fast" aria-pressed="false">3 × faster</button><button id="names" aria-pressed="true">Names</button><button id="look">Reset view</button><button id="again">Start again</button></div>
+
+    <details><summary>About this simulation</summary>
+      <p>One square on the table is 10 cm. The light ring is the area that the fingers reach with a level arm. The can weighs 500 g.</p>
+      <p>Movements, limits, detours and homing follow the control program of the arm, with the same numbers. The belt pulls come from the weights in the CAD model.</p>
+      <p>Height and reach: the arm stays as level as it can. Two lifts at different heights tilt it.</p>
+      <p>Red button: the motors lose their power at once. The two brakes are taken to close after 0.05 seconds, so the arm still sinks a little. The claw has no power either, so the can falls.</p>
+      <p>Not included: bending, play, belts that skip teeth, and what the real brakes and the real claw do. Nobody has built this arm yet.</p>
+    </details>
+    <nav class="links" aria-label="Other pages"><a href="index.html">Start page</a><a href="3d-model.html">3D model</a><a href="assembly.html">Assembly</a><a href="https://github.com/obotx/open-source-diy-robot-arm">Files on GitHub</a></nav>
+  </aside>
+
+  <section id="chart" aria-labelledby="ct">
+    <h2 id="ct">Pull on the belts, last 20 seconds (N)</h2>
+    <div id="plot" tabindex="0" role="img" aria-label="Line chart of the pull on the belts of the front lift, the rear lift and the slide. The table beside it has the values."></div>
+    <table><thead><tr><th scope="col">Belt</th><th scope="col">Now</th><th scope="col">Largest</th><th scope="col">Motor gives</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+</div>
+
+<script>/*THREE*/</script>
+<script>/*ORBIT*/</script>
+<script type="application/json" id="model">/*MODEL*/</script>
+<script>
+/*CORE*/
+</script>
+<script>
+/*VIEW*/
+</script>
+<script>
+/*PAGE*/
+</script>
+</body>
+</html>

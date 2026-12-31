@@ -1,67 +1,130 @@
-# Open Source Robotic DIY Arm
+# OpenBuild Stripe: a belt-driven robot arm for your table
 
+[![Release 1.0](https://img.shields.io/badge/release-1.0-1f525d)](https://github.com/obotx/open-source-diy-robot-arm/releases)
+[![Try the simulation](https://img.shields.io/badge/try_it-simulation-e8742a)](https://obotx.github.io/open-source-diy-robot-arm/simulation.html)
+[![Open the 3D model](https://img.shields.io/badge/open-3D_model-e8742a)](https://obotx.github.io/open-source-diy-robot-arm/3d-model.html)
+[![Assembly in 3D](https://img.shields.io/badge/build_it-in_3D-e8742a)](https://obotx.github.io/open-source-diy-robot-arm/assembly.html)
+[![Licence CC BY-NC-SA 4.0](https://img.shields.io/badge/licence-CC_BY--NC--SA_4.0-555)](LICENSE)
 
-![gluten_robotx](https://github.com/user-attachments/assets/44cf193d-0cf5-4e83-a3d1-10393fcc6e99)
+![The arm in three positions: tilted up, carrying a 500 g can, tilted down to the table](docs/images/hero.jpg)
 
+An open-source robot arm for pick and place with objects up to 500 g. It is built from OpenBuilds V-Slot profiles, NEMA 17 motors, GT2 belts, a claw that you buy ready-made and a Raspberry Pi. You need a saw, a drill press and a laser cutting service, but no 3D printer.
 
-https://github.com/user-attachments/assets/cf157728-c740-44d5-b885-92ad2420a382
+**You can try it right now, without building anything:**
 
+| [Move it in the simulation](https://obotx.github.io/open-source-diy-robot-arm/simulation.html) | [Turn the 3D model](https://obotx.github.io/open-source-diy-robot-arm/3d-model.html) |
+| :---: | :---: |
+| [![Moving picture of the simulation: the arm takes a can from the table, puts it on a stand and brings it back](docs/images/simulation.gif)](https://obotx.github.io/open-source-diy-robot-arm/simulation.html) | [![The 3D model page with sliders for every axis](docs/images/3d-model.png)](https://obotx.github.io/open-source-diy-robot-arm/3d-model.html) |
+| Start the demo, move every axis, press the red button | Move the arm, open the electronics box, click any part |
+| [![The simulation page with the demo running and the pull on the belts below](docs/images/simulation.png)](https://obotx.github.io/open-source-diy-robot-arm/simulation.html) | [![Moving picture of the assembly page: the parts of the turning plate, the columns and the lift drives fly into their places](docs/images/assembly.gif)](https://obotx.github.io/open-source-diy-robot-arm/assembly.html) |
+| The pull on every belt runs along live | [Watch the assembly](https://obotx.github.io/open-source-diy-robot-arm/assembly.html): 15 steps, the parts fly into place |
 
-https://github.com/user-attachments/assets/462f662d-212a-4923-93f4-14a602944cad
+All three pages run in any current browser on PC and phone. Nothing has to be installed.
 
+> [!NOTE]
+> **Release 1.0 is a finished design, but nobody has built it yet.** It is checked in CAD, in calculations and in simulation only. Let someone with experience check it before you use it, and read [Safety and open points](docs/08-safety.md). If you build one, please share your results in the [issues](https://github.com/obotx/open-source-diy-robot-arm/issues).
 
+## What it can do
 
-![general1](https://github.com/user-attachments/assets/cc1e5471-2825-4508-86c4-56369f36ad6a)
+| Property | Value |
+| --- | --- |
+| Load | 500 g in every position |
+| Reach | 33 cm from the turning axis to the middle of the fingers |
+| Height of the claw | 2 to 56 cm above the table |
+| Turn | 140° to each side |
+| Tilt | 37° up and down |
+| Claw | Closes from the left and right, opens to 90 mm |
+| Size | 64 cm tall, 34 × 34 cm on the table |
+| Weight | About 10 kg |
+| Motors | 4 × NEMA 17, two of them with a brake, and one servo in the claw |
+| Computer | Raspberry Pi Zero 2 W and a motor board BIGTREETECH SKR Pico |
+| Power | 24 V, 5 A from a plug-in supply, red stop button |
+| Cost | About 2,250 zł (roughly €530) without shipping |
 
-![general2](https://github.com/user-attachments/assets/599333fb-4371-463f-917e-a4d1dce9832b)
+![Side view, front view and top view of the arm with all dimensions](docs/images/dimensions.png)
 
-![image](https://github.com/user-attachments/assets/de7bd7f5-9c2a-443d-974c-2747838827fc)
+## How it works
 
-![trasera](https://github.com/user-attachments/assets/aaa6593f-0074-480f-b2b7-42b8b4f9a4b9)
+<img src="docs/images/belt.jpg" width="49%" alt="The front column cut across: the black belt lies in two of its slots, the front carriage rolls along the other two, and the arm passes in front"> <img src="docs/images/claw.jpg" width="49%" alt="The claw holds a can between its two fingers">
 
+- **The belts hide in the profiles.** Each straight axis is one 20 × 20 mm profile with a 6 mm belt in its slots. A drive is only 25 mm wide.
+- **Two columns tilt the arm.** When both lifts move together, the arm rises. When they move by different distances, it tilts. No extra motor is needed for that.
+- **The columns stand on both sides of the arm.** That keeps it stiff and leaves the front free for the claw.
+- **The motor turns itself round.** The large wheel stands still, and the turning motor pulls the plate with both columns round it on a belt.
+- **The brakes hold without power.** Both lift motors have a brake that closes when you press the red button or the power fails. A falling arm sinks a little until they grip.
+- **It feels its own zero points.** Homing pushes each axis gently against a stop. There are no switches and no switch cables.
 
-![brazo3](https://github.com/user-attachments/assets/a59f50b8-70b2-4ff0-b5bb-14987996ce70)
+![The complete arm with the names of its main parts](docs/images/overview.png)
 
-![brazo2](https://github.com/user-attachments/assets/05916ac6-fb9d-4181-8aca-f6075ff34f67)
+## 28 pieces to make, the rest from the shop
 
-![brazo1](https://github.com/user-attachments/assets/7cddd772-d0cc-48a5-a46e-91f3d88d2fa1)
+![All parts of the arm side by side](docs/images/parts.jpg)
 
-![base1](https://github.com/user-attachments/assets/b61da76f-248c-4b70-af60-bbfe3f00392c)
+Six plates come from a laser cutting service. The other 22 pieces are sawn, drilled or milled from profiles, tube, angle steel, ready-made plates and a plastic box. Every piece has a [drawing](docs/02-parts-to-make.md), and every bought part has a [shop link and a price](docs/03-shopping-list.md).
 
+## Build one
 
+| Step | Guide |
+| --- | --- |
+| 1. Order the plates, saw and drill the rest | [Parts to make](docs/02-parts-to-make.md), [drawings as PDF](docs/drawings.pdf) |
+| 2. Buy motors, wheels, belts, electronics and screws | [Shopping list](docs/03-shopping-list.md) |
+| 3. Put it together in 15 steps | [Assembly](docs/04-assembly.md), [the same in 3D](https://obotx.github.io/open-source-diy-robot-arm/assembly.html) |
+| 4. Connect supply, stop button, motors and Raspberry Pi | [Wiring](docs/05-wiring.md) |
+| 5. Check directions, set the claw, press Home | [First start](docs/06-first-start.md) |
 
-![image](https://github.com/user-attachments/assets/246981a9-abd5-4a99-9ebf-09ba7208be87)
+Read [Safety and open points](docs/08-safety.md) before you switch it on. All ten chapters are in the [documentation](docs/README.md), also as one [PDF](docs/build-guide.pdf).
 
+| Base | Carriages | Arm |
+| :---: | :---: | :---: |
+| [![Step 3: turning plate above the base with the belt](docs/images/step-03.png)](docs/04-assembly.md#3-turning-plate-on-the-base-turning-belt) | [![Step 4: small plate with its four wheels](docs/images/step-04.png)](docs/04-assembly.md#4-four-carriages) | [![Step 8: arm with carriages, motor and belt](docs/images/step-08.png)](docs/04-assembly.md#8-carriages-motor-and-belt-on-the-arm) |
+| **Columns** | **Electronics** | **Wiring** |
+| [![Step 6: columns with sleeves and foot angles](docs/images/step-06.png)](docs/04-assembly.md#6-columns) | [![Step 12: electronics box with motor board and converters](docs/images/step-12.png)](docs/04-assembly.md#12-electronics-box) | [![Wiring diagram](docs/images/wiring.png)](docs/05-wiring.md) |
 
-![image](https://github.com/user-attachments/assets/c6428134-1fb0-4b6b-bb0f-f9e79930ec7e)
+## Run the control program
 
+The arm has a control page for phone and PC. It also runs without an arm, on any PC with Python 3:
 
-https://www.youtube.com/watch?v=gj9ZuymIP78
+```bash
+git clone https://github.com/obotx/open-source-diy-robot-arm.git
+cd open-source-diy-robot-arm/software
+python3 main.py --sim
+```
 
-![image](https://github.com/user-attachments/assets/fee767fc-8234-4718-b239-54e68e732c2a)
+Open `http://localhost:8080` and press Home.
 
+![The control page with sliders for height, reach, tilt and turn, the claw, the speed and the positions of the motors](docs/images/control-page.png)
 
-# Part list example
+A few lines of Python move the real arm:
 
-https://any-skin.github.io/
+```python
+arm.goto(height=60, reach=300, wait=True)   # mm
+arm.grip(55)                                # mm between the fingers
+arm.goto(height=200, turn=90, wait=True)    # degrees
+```
 
-https://hetpro-store.com/bracket-para-montaje-de-actuador-lineal-ld/?gad_source=4&gclid=CjwKCAjwooq3BhB3EiwAYqYoEnUKPbVg3u8RdyWW7541xkG2sxs8Ks-9--2bltRYiWEOin3fBsQfGBoCQNYQAvD_BwE
+The program refuses every target in which the arm would touch the base, a leg or the table, and it plans the way around them. More in [Software](docs/07-software.md).
 
+## Files
 
-https://m.vevor.mx/rieles-lineales-c_10531/vevor-riel-de-guia-lineal-2-piezas-hgr20-2000-mm-riel-deslizante-lineal-con-1-pieza-rm1605-2000-mm-husillo-de-bolas-con-bf12-bk12-kit-riel-de-guia-lineal-riel-cuadrado-para-enrutadores-cnc-diy-tornos-molinos-p_010873766710
+| Folder | Content |
+| --- | --- |
+| [step](step) | The complete arm and every made part for CAD programs |
+| [cutting](cutting) | DXF files for the laser cutting service |
+| [parts-list.csv](parts-list.csv) | All parts with shops, prices and assembly steps |
+| [docs](docs) | Documentation, drawings and the web pages |
+| [software](software) | Control program for the Raspberry Pi, with tests |
+| [cad](cad) | Draws the drawings and exports the 3D model from the STEP files |
+| [calc](calc) | Loads, brakes and tipping |
+| [web](web) | Source of the simulation, the 3D model and the assembly page |
 
-https://a.co/d/2clb6gs
+**Download:** [everything](https://github.com/obotx/open-source-diy-robot-arm/archive/refs/heads/main.zip), [CAD files](https://github.com/obotx/open-source-diy-robot-arm/raw/main/docs/downloads/openbuild-stripe-cad.zip), [cutting files and drawings](https://github.com/obotx/open-source-diy-robot-arm/raw/main/docs/downloads/openbuild-stripe-workshop.zip) or the [build guide as PDF](https://github.com/obotx/open-source-diy-robot-arm/raw/main/docs/build-guide.pdf)
 
-https://articulo.mercadolibre.com.mx/MLM-809082368-actuador-lineal-uso-pesado-800mm-electronica-arduino-_JM
+After unpacking "everything", open `docs/index.html` with a double click. The simulation, the 3D model and the assembly page also work without internet.
 
-https://a.aliexpress.com/_mrSy7RI
+The older arm from 2024, with its ROS and SolidWorks files, is still here: [arm-2024](https://github.com/obotx/open-source-diy-robot-arm/tree/arm-2024).
 
-![Screenshot_2024-09-12-14-08-17-749_com android chrome](https://github.com/user-attachments/assets/d7f7ab61-d8a1-4695-ba9c-5666298a1cba)
-![Screenshot_2024-09-12-14-07-11-934_com android chrome](https://github.com/user-attachments/assets/d5c3e6e1-9343-4717-9a41-94b10a09b6c0)
-![Screenshot_2024-09-12-14-06-42-849_com android chrome](https://github.com/user-attachments/assets/70250ae6-e082-43fa-865a-24238b2d5b1a)
-![Screenshot_2024-09-12-14-05-19-163_com mercadolibre](https://github.com/user-attachments/assets/fc39d6be-3f9e-40d3-8099-9ac3ceb7744e)
-![Screenshot_2024-09-12-14-03-54-478_com android chrome](https://github.com/user-attachments/assets/28ba2fe2-f8f0-49df-b68f-e3ea748da1ae)
-![Screenshot_2024-09-12-14-13-06-586_com alibaba aliexpresshd](https://github.com/user-attachments/assets/ed69ebe6-d279-499e-bf52-fc22742138b0)
-![Screenshot_2024-09-12-14-09-52-524_com mercadolibre](https://github.com/user-attachments/assets/c48ab541-0190-4f60-97a6-69f6f88c40d1)
-![Screenshot_2024-09-12-14-09-31-291_com mercadolibre](https://github.com/user-attachments/assets/846f5bde-cd56-4b49-83d4-f84f6e7de37b)
+## Licence
 
+© 2026 obotx, [CC BY-NC-SA 4.0](LICENSE). You may build, change and share this arm if you name obotx, share your changes under the same licence and do not make money with it.
+
+The web pages use [three.js](https://threejs.org) and the font [Barlow](https://github.com/jpt/barlow). The file [software/klipper/stripe_arm.py](software/klipper/stripe_arm.py) extends [Klipper](https://www.klipper3d.org) and is under the GPLv3, see [licenses](licenses). This is an independent project. It uses OpenBuilds V-Slot parts and is not connected with OpenBuilds.

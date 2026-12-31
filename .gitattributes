@@ -1,0 +1,11 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.cfg text eol=lf
+*.step -text -diff linguist-generated
+*.dxf -diff linguist-generated
+web/vendor/** linguist-vendored
+web/model.json -diff linguist-generated
+docs/simulation.html -diff linguist-generated
+docs/3d-model.html -diff linguist-generated
+docs/assembly.html -diff linguist-generated
+docs/downloads export-ignore
