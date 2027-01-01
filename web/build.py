@@ -81,8 +81,11 @@ def build(src, out, scripts):
         if mark != '/*FONTS*/':
             assert '</script' not in text.lower(), mark
         page = page.replace(mark, text)
+    gtm_id = (TOP / 'GTM_CONTAINER_ID').read_text(encoding='utf-8').strip()
+    checked = page.replace(parts['/*THREE*/'], '').replace(
+        f'src="https://www.googletagmanager.com/ns.html?id={gtm_id}"', '')  # GTM noscript iframe
     for word in ('src="http', "src='http", '<link rel="stylesheet"', 'fetch(', '@import'):
-        assert word not in page.replace(parts['/*THREE*/'], ''), word       # the library itself contains loaders that are not used here
+        assert word not in checked, word       # the library itself contains loaders that are not used here
     pathlib.Path(out).write_text(page, encoding='utf-8')
     print(out, round(len(page.encode()) / 1e6, 2), 'MB')
 
