@@ -82,7 +82,8 @@ def build(src, out, scripts):
             assert '</script' not in text.lower(), mark
         page = page.replace(mark, text)
     for word in ('src="http', "src='http", '<link rel="stylesheet"', 'fetch(', '@import'):
-        assert word not in page.replace(parts['/*THREE*/'], ''), word       # the library itself contains loaders that are not used here
+        checked = page.replace(parts['/*THREE*/'], '').replace('src="https://www.googletagmanager.com/ns.html?id=GTM-KJ8WLX2V"', '')
+        assert word not in checked, word       # the library itself contains loaders that are not used here; GTM noscript iframe is allowed
     pathlib.Path(out).write_text(page, encoding='utf-8')
     print(out, round(len(page.encode()) / 1e6, 2), 'MB')
 
